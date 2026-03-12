@@ -1,0 +1,423 @@
+:root {
+  --bg-color: #030014;
+  --text-primary: #F3F4F4;
+  --text-secondary: #8FA8AD;
+  --primary: #915EFF;
+  --accent: #00D8FF;
+  --secondary: #0D0B2E;
+  --color-4: #F3F4F4;
+  --glass-bg: rgba(13, 11, 46, 0.4);
+  --glass-border: rgba(145, 94, 255, 0.2);
+
+  --font-inter: 'Inter', sans-serif;
+  --font-outfit: 'Outfit', sans-serif;
+}
+
+/* Film Grain Texture overlay */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-inter);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-outfit);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: var(--font-inter);
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+/* Utilities */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--text-primary) 0%, var(--secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  color: white;
+  box-shadow: 0 4px 14px 0 rgba(59, 130, 246, 0.39);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.23);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: var(--glass-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--glass-border);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.section-padding {
+  padding: 8rem 0;
+}
+
+/* Animations */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes pulse-glow {
+  0% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+}
+
+.floating {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Expressive Typography Animations */
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-color);
+}
+
+.glitch::before {
+  left: 2px;
+  text-shadow: -2px 0 var(--primary);
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+  left: -2px;
+  text-shadow: -2px 0 var(--secondary);
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch-anim2 5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0% {
+    clip: rect(25px, 9999px, 86px, 0);
+  }
+
+  5% {
+    clip: rect(69px, 9999px, 44px, 0);
+  }
+
+  10% {
+    clip: rect(27px, 9999px, 2px, 0);
+  }
+
+  15% {
+    clip: rect(58px, 9999px, 5px, 0);
+  }
+
+  20% {
+    clip: rect(78px, 9999px, 99px, 0);
+  }
+
+  25% {
+    clip: rect(96px, 9999px, 80px, 0);
+  }
+
+  30% {
+    clip: rect(10px, 9999px, 55px, 0);
+  }
+
+  35% {
+    clip: rect(3px, 9999px, 12px, 0);
+  }
+
+  40% {
+    clip: rect(87px, 9999px, 60px, 0);
+  }
+
+  45% {
+    clip: rect(32px, 9999px, 39px, 0);
+  }
+
+  50% {
+    clip: rect(14px, 9999px, 52px, 0);
+  }
+
+  55% {
+    clip: rect(7px, 9999px, 98px, 0);
+  }
+
+  60% {
+    clip: rect(98px, 9999px, 78px, 0);
+  }
+
+  65% {
+    clip: rect(59px, 9999px, 63px, 0);
+  }
+
+  70% {
+    clip: rect(88px, 9999px, 20px, 0);
+  }
+
+  75% {
+    clip: rect(51px, 9999px, 36px, 0);
+  }
+
+  80% {
+    clip: rect(15px, 9999px, 40px, 0);
+  }
+
+  85% {
+    clip: rect(72px, 9999px, 83px, 0);
+  }
+
+  90% {
+    clip: rect(4px, 9999px, 7px, 0);
+  }
+
+  95% {
+    clip: rect(66px, 9999px, 11px, 0);
+  }
+
+  100% {
+    clip: rect(34px, 9999px, 31px, 0);
+  }
+}
+
+@keyframes glitch-anim2 {
+  0% {
+    clip: rect(52px, 9999px, 5px, 0);
+  }
+
+  5% {
+    clip: rect(20px, 9999px, 37px, 0);
+  }
+
+  10% {
+    clip: rect(71px, 9999px, 18px, 0);
+  }
+
+  15% {
+    clip: rect(9px, 9999px, 63px, 0);
+  }
+
+  20% {
+    clip: rect(87px, 9999px, 99px, 0);
+  }
+
+  25% {
+    clip: rect(35px, 9999px, 50px, 0);
+  }
+
+  30% {
+    clip: rect(68px, 9999px, 83px, 0);
+  }
+
+  35% {
+    clip: rect(40px, 9999px, 22px, 0);
+  }
+
+  40% {
+    clip: rect(12px, 9999px, 75px, 0);
+  }
+
+  45% {
+    clip: rect(94px, 9999px, 14px, 0);
+  }
+
+  50% {
+    clip: rect(48px, 9999px, 63px, 0);
+  }
+
+  55% {
+    clip: rect(27px, 9999px, 4px, 0);
+  }
+
+  60% {
+    clip: rect(75px, 9999px, 31px, 0);
+  }
+
+  65% {
+    clip: rect(5px, 9999px, 88px, 0);
+  }
+
+  70% {
+    clip: rect(82px, 9999px, 12px, 0);
+  }
+
+  75% {
+    clip: rect(39px, 9999px, 60px, 0);
+  }
+
+  80% {
+    clip: rect(17px, 9999px, 79px, 0);
+  }
+
+  85% {
+    clip: rect(64px, 9999px, 28px, 0);
+  }
+
+  90% {
+    clip: rect(96px, 9999px, 42px, 0);
+  }
+
+  95% {
+    clip: rect(31px, 9999px, 90px, 0);
+  }
+
+  100% {
+    clip: rect(3px, 9999px, 57px, 0);
+  }
+}
+
+/* Background Gradients */
+.bg-gradient-spot {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  filter: blur(100px);
+  z-index: -1;
+  opacity: 0.4;
+}
+
+.bg-spot-1 {
+  background: var(--secondary);
+  top: -200px;
+  left: -200px;
+}
+
+.bg-spot-2 {
+  background: var(--primary);
+  opacity: 0.15;
+  top: 40%;
+  right: -200px;
+}
+
+.bg-spot-3 {
+  background: var(--accent);
+  opacity: 0.2;
+  bottom: -200px;
+  left: 30%;
+}
+
+/* Responsive Utilities */
+@media (max-width: 768px) {
+  .md\:hidden {
+    display: block !important;
+  }
+
+  .md\:flex {
+    display: none !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .md\:hidden {
+    display: none !important;
+  }
+
+  .md\:flex {
+    display: flex !important;
+  }
+}
